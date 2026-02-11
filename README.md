@@ -239,7 +239,7 @@ A template configuration file `gosu-service(temple).json` is now provided for re
 ```
 ##### 4.1 Add file config rule backup
 
-**-Add new  /app/src/main/res/xml/backup_rules_11.xml**
+**-Add new  /app/src/main/res/xml/gamo_backup_rules_11.xml**
 ```xml
 <full-backup-content>
 <exclude domain="sharedpref" path="its_prefs.xml"/>
@@ -247,7 +247,7 @@ A template configuration file `gosu-service(temple).json` is now provided for re
 </full-backup-content>
 ```
 
-**-Add new  /app/src/main/res/xml/backup_rules_12.xml**
+**-Add new  /app/src/main/res/xml/gamo_backup_rules_12.xml**
 ```xml
 <data-extraction-rules>
 <cloud-backup>
@@ -263,8 +263,8 @@ Merge XML manifest
 <application
         tools:replace = "android:fullBackupContent"
         android:allowBackup = "true"
-        android:fullBackupContent="@xml/backup_rules_11"
-        android:dataExtractionRules="@xml/backup_rules_12"
+        android:fullBackupContent="@xml/gamo_backup_rules_11"
+        android:dataExtractionRules="@xml/gamo_backup_rules_12"
 />
 
 <!-- ============ PERMISSION ============== -->
