@@ -261,7 +261,7 @@ A template configuration file `gosu-service(temple).json` is now provided for re
 ```xml
 Merge XML manifest
 <application
-        tools:replace = "android:fullBackupContent"
+         tools:replace="android:fullBackupContent,android:dataExtractionRules"
         android:allowBackup = "true"
         android:fullBackupContent="@xml/gamo_backup_rules_11"
         android:dataExtractionRules="@xml/gamo_backup_rules_12"
