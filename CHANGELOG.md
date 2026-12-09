@@ -2,6 +2,45 @@
 
 All notable changes to the Android Gaming SDK.
 
+## [2.1.1] - 2026-12-09
+
+### 🚀 New Features
+
+#### Consent Management Policy (CMP) Integration
+- **Compliance Ready**: The SDK now supports Consent Management Policy (CMP) to help your app comply with GDPR and global privacy regulations.
+- **Automated Consent UI**: Built-in consent dialog that automatically collects user preferences for tracking.
+- **Granular Tracking Control**: Firebase Analytics and AppsFlyer are activated only if the user explicitly consents to "App analytics" and "Advertising measurement". ITS tracking is enabled based on your SDK configuration but dynamically updates its consent status.
+- **Real-time Revoke**: If users change their mind via the "Privacy Settings" in your app, the SDK automatically revokes tracking permissions for Firebase and AppsFlyer in real-time.
+
+### 🔧 How to Configure CMP
+To enable the CMP feature, simply configure the `SDKOptions` during initialization.
+
+```java
+SDKOptions options = SDKOptions.builderWithDefaultOption()
+    .enableIts(true)        // Enable ITS Tracking
+    .enableAppsflyer(true)  // Enable AppsFlyer Tracking
+    .enableFirebase(true)   // Enable Firebase Analytics
+    .enableCmp(true)        // Enable CMP 
+    .build();
+
+GameSDK.sdkInitialize(this, new IGameInitListener() {
+    @Override
+    public void onSuccess() {
+        // SDK automatically handles the Consent UI if required.
+    }
+    @Override
+    public void onError(GameException exception) {
+        // Handle error
+    }
+}, options);
+```
+## Important Note :
+If enableCmp is set to true, the user will be prompted to accept or reject tracking policies automatically before the SDK completes initialization. If they reject, Firebase and AppsFlyer will not be initialized or will be disabled to protect user privacy.
+
+### 🔧 Enhancements
+- Updated `ITSSDK` to `v1.1.3` to support dynamic consent mapping.
+---
+
 ## [2.0.4] - 2026-01-23
 
 ### 🐛 Bug Fixes
