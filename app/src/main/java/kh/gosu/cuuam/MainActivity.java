@@ -56,9 +56,10 @@ public class MainActivity extends AppCompatActivity {
     public void setupSDK() {
         //
         SDKOptions options = new SDKOptions();
-        options.enableAppsflyer(false);
+        options.enableAppsflyer(true);
         options.enableFirebase(true);
         options.enableIts(true);
+        options.enableCmp(true);
         //
         GameSDK.sdkInitialize(this, new IGameInitListener() {
             @Override

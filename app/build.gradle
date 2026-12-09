@@ -44,7 +44,7 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
     //add library
-    implementation fileTree(dir: "libs", include: ["*.aar"])
+//    implementation fileTree(dir: "libs", include: ["*.aar"])
 
     //for appsflyer
     //implementation 'com.appsflyer:af-android-sdk:6.3.2'
@@ -67,7 +67,8 @@ dependencies {
 
     //remove airbridge
     //implementation "io.airbridge:sdk-android:2.22.0"
-
+    implementation files('libs/gamesdk_v2.1.1.aar')
+    implementation files('libs/its_sdk_v1.1.3.aar')
     // GRPC Deps for GamoSDK & ItsSDK
     implementation 'io.grpc:grpc-okhttp:1.57.1'
     implementation 'io.grpc:grpc-protobuf-lite:1.57.1'
