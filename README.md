@@ -4,7 +4,7 @@ GameSDK is a comprehensive solution for authentication, in-app billing, and adva
 
 ## 🚀 New in v2.1.1: Consent Management Policy (CMP)
 
-#### Consent Management Policy (CMP) Integration
+### Consent Management Policy (CMP) Integration
 - **Compliance Ready**: The SDK now supports Consent Management Policy (CMP) to help your app comply with GDPR and global privacy regulations.
 - **Automated Consent UI**: Built-in consent dialog that automatically collects user preferences for tracking.
 - **Granular Tracking Control**: Firebase Analytics and AppsFlyer are activated only if the user explicitly consents to "App analytics" and "Advertising measurement". ITS tracking is enabled based on your SDK configuration but dynamically updates its consent status.
@@ -33,10 +33,10 @@ GameSDK.sdkInitialize(this, new IGameInitListener() {
 }, options);
 ```
 ## Important Note :
-If enableCmp is set to true, the user will be prompted to accept or reject tracking policies automatically before the SDK completes initialization. If they reject, Firebase and AppsFlyer will not be initialized or will be disabled to protect user privacy.
+**If enableCmp is set to true, the user will be prompted to accept or reject tracking policies automatically before the SDK completes initialization. If they reject, Firebase and AppsFlyer will not be initialized or will be disabled to protect user privacy.**
 
 
-### 🔧 **System Requirements**
+## 🔧 System Requirements
 - **Minimum SDK**: Android API 26+
 - **Target SDK**: Android API 36+
 - **Compile SDK**: Android API 36+
@@ -46,13 +46,14 @@ If enableCmp is set to true, the user will be prompted to accept or reject track
 - **Updated Dependencies**: Android Billing Client 8.0.0, Firebase latest versions
 - **ITS SDK 1.1.3**: Enhanced analytics and tracking capabilities
 
+---
 📦 Installation Guide
-------------
+---
 
-**Download the official version: [click here](https://github.com/gosusdk/android-gamosdk/releases)**
+**-Download the official version: [click here](https://github.com/gosusdk/android-gamosdk/releases)**
 
 #### Project-level build.gradle configuration
-- Add the required repositories and build tools to your root <project>/build.gradle:
+- Add the required repositories and build tools to your root `<project>/build.gradle` :
 ```gradle
 allprojects {
     repositories {
@@ -71,7 +72,7 @@ dependencies {
 ```
 
 #### 2. App-level build.gradle configuration
-- Apply the plugins and add the required dependencies in your module <project>/<app-module>/build.gradle:
+- Apply the plugins and add the required dependencies in your module `<project>/<app-module>/build.gradle` :
 
 ```gradle
 // google service plugin (use firebase tracking)
@@ -252,32 +253,32 @@ app/
 #### 1. Initialize SDK
 ---
 ```java
-    @Override
+@Override
 protected void onCreate(Bundle savedInstanceState)() {
-// ...
-// Configure tracking and CMP features
-SDKOptions options = SDKOptions.builderWithDefaultOption()
-        .enableIts(true)
-        .enableAppsflyer(true)
-        .enableFirebase(true)
-        .enableCmp(true)
-        .build();
+    // ...
+    // Configure tracking and CMP features
+    SDKOptions options = SDKOptions.builderWithDefaultOption()
+            .enableIts(true)
+            .enableAppsflyer(true)
+            .enableFirebase(true)
+            .enableCmp(true)
+            .build();
 
-// Initialize SDK
-        GameSDK.sdkInitialize(this, new IGameInitListener() {
-    @Override
-    public void onSuccess() {
-        // Initialization successful. 
-        // You can now call GameSDK.showLogin() to display the login screen.
-        setupLoginListener();
-    }
-    @Override
-    public void onError(GameException exception) {
-        // Handle initialization error
-        Log.e("GameSDK", "Init failed: " + exception.getMessage());
-    }
-});
+    // Initialize SDK
+    GameSDK.sdkInitialize(this, new IGameInitListener() {
+        @Override
+        public void onSuccess() {
+            // Initialization successful. 
+            // You can now call GameSDK.showLogin() to display the login screen.
+            setupLoginListener();
         }
+        @Override
+        public void onError(GameException exception) {
+            // Handle initialization error
+            Log.e("GameSDK", "Init failed: " + exception.getMessage());
+        }
+    });
+}
 
 @Override
 protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -288,7 +289,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 #### 2. Handle Login & Logout (GameSDK.onLogin)
 ---
 ```java
-    private void setupLoginListener() {
+private void setupLoginListener() {
     GameSDK.onLogin(new IGameOauthListener() {
         @Override
         public void onLoginSuccess(JSONObject loginData) {
@@ -337,8 +338,7 @@ public void onLogoutButtonClicked() {
 #### 3. In-App Billing
 ---
 ```java
-public void call_billing()
-{
+public void call_billing() {
     String productID = "thb.stand.gg.pack8";
     String productName = "Mua gói 100KNB";
     String currencyUnit = "USD";
