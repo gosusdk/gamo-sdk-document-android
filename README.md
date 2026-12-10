@@ -1,8 +1,8 @@
-# GameSDK for Android v2.1.1
+# GameSDK for Android v2.1.0
 
 GameSDK is a comprehensive solution for authentication, in-app billing, and advanced analytics tracking. It provides out-of-the-box support for Firebase Analytics, AppsFlyer, and ITS tracking, along with a built-in Consent Management Policy (CMP) to ensure global privacy compliance (GDPR/CCPA).
 
-## 🚀 New in v2.1.1: Consent Management Policy (CMP)
+## 🚀 New in v2.1.0: Consent Management Policy (CMP)
 
 ### Consent Management Policy (CMP) Integration
 - **Compliance Ready**: The SDK now supports Consent Management Policy (CMP) to help your app comply with GDPR and global privacy regulations.
@@ -116,9 +116,9 @@ dependencies {
     implementation 'com.google.guava:guava:31.1-android'
 
     // Firebase
-    implementation platform('com.google.firebase:firebase-bom:31.1.0')
-    implementation 'com.google.firebase:firebase-analytics:21.3.0'
-    implementation 'com.google.firebase:firebase-messaging:23.2.1'
+    implementation platform('com.google.firebase:firebase-bom:32.7.0')
+    implementation 'com.google.firebase:firebase-analytics:21.5.0'
+    implementation 'com.google.firebase:firebase-messaging:23.4.0'
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-crashlytics")
     
